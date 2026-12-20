@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://mosulfilm.com/</loc>
     <lastmod>2026-12-20</lastmod>
-    <image:image><image:loc>https://mosulfilm.com/img/poster.jpg</image:loc></image:image>
-    <image:image><image:loc>https://mosulfilm.com/img/sniper.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/poster.jpg</image:loc><image:title>Mosul (2017) — official poster</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/sniper.jpg</image:loc><image:title>Iraqi Special Forces sniper — still from Mosul (2017), filmed by Olivier Sarbil</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/vehicle.jpg</image:loc><image:title>Soldier inside an armoured vehicle — still from Mosul (2017)</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/window.jpg</image:loc><image:title>Soldier beside a window — still from Mosul (2017)</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/tree.jpg</image:loc><image:title>Soldier beside a tree — still from Mosul (2017)</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/smoking.jpg</image:loc><image:title>Soldier smoking in an abandoned house — still from Mosul (2017)</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/sniper-light.jpg</image:loc><image:title>Sniper backlit at a window — still from Mosul (2017)</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/bts-anmar.jpg</image:loc><image:title>Olivier Sarbil with Anmar’s squad, Iraq 2016</image:title></image:image>
+    <image:image><image:loc>https://mosulfilm.com/img/olivier-mosul.jpg</image:loc><image:title>Olivier Sarbil, director and cinematographer of Mosul</image:title></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://mosulfilm.com/img/bts-amjad-poster.jpg</video:thumbnail_loc>
+      <video:title>Behind the scenes: Olivier Sarbil filming in Mosul, 2017</video:title>
+      <video:description>One of the rare clips of director and cinematographer Olivier Sarbil filming on a Mosul rooftop with Iraqi Special Forces, 2017. Filmed by Amjad.</video:description>
+      <video:content_loc>https://mosulfilm.com/video/mosul-bts-amjad.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
   </url>
 </urlset>
