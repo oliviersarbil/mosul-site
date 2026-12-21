@@ -68,6 +68,8 @@ html,body{overflow-x:clip}
 
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;padding:0}
+.hero.wide{height:auto;min-height:0;aspect-ratio:2.58/1}
+.hero.wide .bgv{background:#000}
 .hero .bgv{position:absolute;inset:0;overflow:hidden;background:#000 url("img/mosul-2017-iraqi-special-forces-sniper-still-olivier-sarbil.jpg") center/cover no-repeat}
 .hero .bgv iframe{position:absolute;left:50%;top:50%;border:0;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 1.2s}
 .hero .bgv iframe.on{opacity:1}
@@ -485,7 +487,8 @@ footer .dot{margin:0 10px;color:#444}
 
   // background loop, sized to cover
   var bg=document.getElementById('bgv'),f=document.getElementById('bgframe');
-  function cover(){var w=bg.clientWidth,h=bg.clientHeight,R=2.6,Z=1,cw=((w/h>R)?w:h*R)*Z;cw=Math.ceil(cw+2);var ih=Math.ceil(cw*9/16),ch=cw/R;f.style.width=cw+'px';f.style.height=ih+'px';f.style.transform='translateX(-50%)';f.style.top=Math.round(h-(ih+ch)/2)+'px'}
+  var AR=2.58,hero=bg.parentNode;
+  function cover(){var portrait=matchMedia('(max-width:767px) and (orientation:portrait)').matches;hero.classList.toggle('wide',!portrait);var w=bg.clientWidth,h=bg.clientHeight,cw=Math.ceil(w+2),ih=Math.ceil(cw*9/16);f.style.width=cw+'px';f.style.height=ih+'px';f.style.transform='translateX(-50%)';f.style.top=Math.round((h-ih)/2)+'px'}
   cover();addEventListener('resize',cover);
   var phone=matchMedia('(max-width:767px) and (orientation:portrait)').matches;if(phone){showTitle(900)}
   if(!phone&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('message',function(e){if(e.origin!=='https://player.vimeo.com')return;var d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}if(d&&(d.event==='ready'||d.event==='play'||d.event==='playProgress'||d.event==='timeupdate'))setTimeout(function(){f.classList.add('on')},300);showTitle(2300)});f.src=f.dataset.src+'&api=1'}
