@@ -480,7 +480,7 @@ footer .dot{margin:0 10px;color:#444}
 
   // title appears a couple of seconds after the clip starts (fallback if the video never plays)
   var titleShown=false,ttl;
-  function showTitle(d){if(titleShown)return;titleShown=true;clearTimeout(ttl);setTimeout(function(){t.classList.add('show');setTimeout(function(){t.classList.add('out');t.classList.remove('show')},5600)},d)}
+  function showTitle(d){if(titleShown)return;titleShown=true;clearTimeout(ttl);setTimeout(function(){t.classList.add('show');setTimeout(function(){t.classList.add('out');t.classList.remove('show')},3600)},d)}
   ttl=setTimeout(function(){showTitle(0)},4500);
 
   // background loop, sized to cover
