@@ -485,7 +485,7 @@ footer .dot{margin:0 10px;color:#444}
 
   // background loop, sized to cover
   var bg=document.getElementById('bgv'),f=document.getElementById('bgframe');
-  function cover(){var w=bg.clientWidth,h=bg.clientHeight,R=2.6,cw=(w/h>R)?w:h*R;cw=Math.ceil(cw+2);f.style.width=cw+'px';f.style.height=Math.ceil(cw*9/16)+'px'}
+  function cover(){var w=bg.clientWidth,h=bg.clientHeight,R=2.6,Z=1.18,cw=((w/h>R)?w:h*R)*Z;cw=Math.ceil(cw+2);var ih=Math.ceil(cw*9/16),ch=cw/R;f.style.width=cw+'px';f.style.height=ih+'px';f.style.transform='translateX(-50%)';f.style.top=Math.round(h-(ih+ch)/2)+'px'}
   cover();addEventListener('resize',cover);
   var phone=matchMedia('(max-width:767px) and (orientation:portrait)').matches;if(phone){showTitle(900)}
   if(!phone&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('message',function(e){if(e.origin!=='https://player.vimeo.com')return;var d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}if(d&&(d.event==='ready'||d.event==='play'||d.event==='playProgress'||d.event==='timeupdate'))setTimeout(function(){f.classList.add('on')},300);showTitle(2300)});f.src=f.dataset.src+'&api=1'}
