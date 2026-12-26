@@ -580,7 +580,11 @@ b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTim
 <script>(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mopen'),c=document.getElementById('mclose');if(!m)return;
 function set(v){m.classList.toggle('open',v);o.setAttribute('aria-expanded',v);document.documentElement.style.overflow=v?'hidden':''}
 o.addEventListener('click',function(){set(true)});c.addEventListener('click',function(){set(false)});
-m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'),t=h&&h.charAt(0)==='#'&&document.querySelector(h);if(!t){set(false);return}e.preventDefault();
+/* jump straight to the section behind the menu, then fade the menu: no long smooth scroll past the whole page */
+var de=document.documentElement;de.style.overflow='';de.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});try{history.replaceState(null,'',h)}catch(_){}
+requestAnimationFrame(function(){t.scrollIntoView({block:'start'});m.style.transition='opacity .35s ease';m.style.opacity='0';
+setTimeout(function(){set(false);m.style.opacity='';m.style.transition='';t.scrollIntoView({block:'start'});de.style.scrollBehavior=''},380)})})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();</script>
 <script>
 (function(){var lb=document.getElementById('bglb'),im=document.getElementById('bglbi');if(!lb)return;
